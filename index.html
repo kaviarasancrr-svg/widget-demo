@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeyondAsk Widget Test</title>
+</head>
+<body>
+  <h1>My Page with BeyondAsk Widget</h1>
+
+  <!-- Widget container -->
+  <div id="beyond-container"></div>
+
+  <!-- BeyondAsk Widget Code -->
+  <script>
+    (function(w,d,s,o,f,js,fjs){
+      w['BeyondAskWidget']=o;w[o]=w[o]||function(){
+        (w[o].q=w[o].q||[]).push(arguments)};
+      js=d.createElement(s),fjs=d.getElementsByTagName(s)[0];
+      js.id=o;js.src=f;js.async=1;fjs.parentNode.insertBefore(js,fjs);
+    }(window,document,'script','beyondWidget',"https://demo.beyondask.com/widget.js"));
+
+    beyondWidget('init', {
+      publicKey: 'pk_Mxn8k6Gish5jy_-HR0n_qPme3_qyxbHF', // Your unique widget key
+      container: '#beyond-container',   // ID of container element (for embedded mode)
+
+      // Basic configuration
+      position: 'bottom-right',
+      size: 'medium',
+      welcomeMessage: 'Hello! How can I help you today?',
+      widgetTitle: 'chat Agent test',
+      brandName: 'Support',
+
+      // User information collection
+      collectUserInfo: true,
+      userFields: ["name","email"],
+      requireOtpVerification: true,
+
+      // Theme customization
+      themeConfig: {
+        primaryColor: '#0078d4',
+        textColor: '#ffffff',
+        backgroundColor: '#ffffff'
+      }
+    });
+  </script>
+</body>
+</html>
